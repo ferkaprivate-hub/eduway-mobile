@@ -1,0 +1,36 @@
+{
+  "@@locale": "en",
+  "appTitle": "EduWay Teacher",
+  "signInTitle": "Sign in",
+  "signInSubtitle": "Use the phone number and password your school or centre gave you.",
+  "phone": "Phone number",
+  "phoneHint": "90 123 45 67",
+  "password": "Password",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "signIn": "Sign in",
+  "required": "Fill this in.",
+  "networkError": "Could not reach the server. Check your internet connection and try again.",
+  "tryAgain": "Try again",
+  "newPasswordTitle": "Choose your own password",
+  "newPasswordBody": "The password you were given works only until you choose your own. Use at least 10 characters.",
+  "givenPassword": "Password you were given",
+  "newPassword": "New password",
+  "repeatPassword": "Repeat the new password",
+  "passwordTooShort": "At least 10 characters.",
+  "passwordsDiffer": "The passwords do not match.",
+  "save": "Save",
+  "notTeacherTitle": "This app is for teachers",
+  "notTeacherBody": "You signed in with an account that is not a teacher's. Teachers get their sign-in from the Teachers page on the website.",
+  "signOut": "Sign out",
+  "hello": "Hello, {name}",
+  "@hello": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "courseCentre": "Course centre",
+  "privateSchool": "Private school",
+  "lessonsSoon": "Your lessons will appear here.",
+  "language": "Language"
+}

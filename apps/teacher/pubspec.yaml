@@ -1,0 +1,35 @@
+name: eduway_teacher
+description: "EduWay for teachers."
+publish_to: 'none'
+version: 0.1.0+1
+
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  eduway_core:
+    path: ../../packages/eduway_core
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  flutter_secure_storage: ^11.2.0
+  go_router: ^18.1.4
+  intl: ^0.20.3
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  cookie_jar: ^4.0.9
+
+flutter:
+  uses-material-design: true
+  # The app's texts in Uzbek, Russian and English (lib/l10n/*.arb).
+  generate: true
+  assets:
+    - assets/logo.png

@@ -1,0 +1,6 @@
+# The workspace's own build state; each package's .gitignore covers the rest.
+.dart_tool/
+build/
+.idea/
+*.iml
+.DS_Store

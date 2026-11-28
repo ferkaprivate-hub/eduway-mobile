@@ -1,0 +1,13 @@
+# The EduWay mobile apps: one Dart workspace, one lock file.
+#
+# packages/eduway_core  what every app shares: the API client, sign-in, models.
+# apps/teacher          the Teacher app. Student, Parent and Director join here.
+name: eduway_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - packages/eduway_core
+  - apps/teacher
