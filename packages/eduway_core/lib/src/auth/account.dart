@@ -16,6 +16,7 @@ class Account {
     this.language,
     this.theme,
     this.organization,
+    this.grants = Grants.none,
   });
 
   final String id;
@@ -47,9 +48,17 @@ class Account {
   /// Null for a platform admin, who belongs to no organization.
   final Organization? organization;
 
+  /// What the person's role lets them do, read fresh from the role at sign-in
+  /// and on every start-up.
+  final Grants grants;
+
   /// What the Teacher app is for: a teacher's sign-in, made on the website's
   /// Teachers page.
   bool get isTeacher => actorType == 'user' && role == 'teacher';
+
+  /// Whether the role allows any one of [wanted] (`myLessons.attendance`).
+  /// This only decides what the app offers; the server is the guard.
+  bool can(Iterable<String> wanted) => grants.allows(wanted);
 
   factory Account.fromJson(Map<String, dynamic> json) {
     final org = json['organization'];
@@ -65,6 +74,29 @@ class Account {
       language: json['language'] as String?,
       theme: json['theme'] as String?,
       organization: org is Map<String, dynamic> ? Organization.fromJson(org) : null,
+      grants: Grants.fromJson(json['grants']),
+    );
+  }
+}
+
+/// A role's permissions: `<menu>.<action>` strings, or everything (the director).
+/// The catalog is `ORG_PERMISSION_CATALOG` in the API's `@edu/contracts`.
+class Grants {
+  const Grants({required this.all, required this.permissions});
+
+  static const none = Grants(all: false, permissions: {});
+
+  final bool all;
+  final Set<String> permissions;
+
+  bool allows(Iterable<String> wanted) => all || wanted.any(permissions.contains);
+
+  factory Grants.fromJson(Object? json) {
+    if (json is! Map) return none;
+    final permissions = json['permissions'];
+    return Grants(
+      all: json['all'] == true,
+      permissions: permissions is List ? {for (final p in permissions) if (p is String) p} : const {},
     );
   }
 }

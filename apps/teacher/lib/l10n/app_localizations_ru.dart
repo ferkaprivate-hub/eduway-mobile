@@ -98,4 +98,204 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get language => 'Язык';
+
+  @override
+  String get today => 'Сегодня';
+
+  @override
+  String get noneToday => 'Сегодня занятий нет.';
+
+  @override
+  String get myGroups => 'Мои группы';
+
+  @override
+  String studentCount(int count) {
+    return 'Учеников: $count';
+  }
+
+  @override
+  String get noGroupsTitle => 'Групп пока нет';
+
+  @override
+  String get noGroupsBody => 'Назначенные вам группы появятся здесь.';
+
+  @override
+  String get takeAttendance => 'Отметить посещаемость';
+
+  @override
+  String get attendance => 'Посещаемость';
+
+  @override
+  String get registerTaken => 'Посещаемость отмечена';
+
+  @override
+  String get registerNotTaken => 'Посещаемость не отмечена';
+
+  @override
+  String get notTaken => 'Не отмечено';
+
+  @override
+  String get notTakenShort => 'Нет';
+
+  @override
+  String get noScheduleTitle => 'Расписания пока нет';
+
+  @override
+  String get noScheduleBody =>
+      'Когда расписание будет добавлено, здесь появятся календарь на месяц и посещаемость.';
+
+  @override
+  String get noLessonsInMonth => 'В этом месяце занятий нет';
+
+  @override
+  String get previousMonth => 'Предыдущий месяц';
+
+  @override
+  String get nextMonth => 'Следующий месяц';
+
+  @override
+  String lessonsOnDay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count занятия',
+      many: '$count занятий',
+      few: '$count занятия',
+      one: '$count занятие',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monthLessons(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count занятия',
+      many: '$count занятий',
+      few: '$count занятия',
+      one: '$count занятие',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monthHeld(int count) {
+    return '$count прошло';
+  }
+
+  @override
+  String monthAttendance(int percent) {
+    return 'посещаемость $percent%';
+  }
+
+  @override
+  String monthNotTaken(int count) {
+    return '$count не отмечено';
+  }
+
+  @override
+  String get legendAllCame => 'Все пришли';
+
+  @override
+  String get legendSomeMissed => 'Кто-то отсутствовал';
+
+  @override
+  String get legendNotTaken => 'Посещаемость не отмечена';
+
+  @override
+  String get legendMoved => 'Перенесено';
+
+  @override
+  String get statusPresent => 'Был';
+
+  @override
+  String get statusAbsent => 'Не был';
+
+  @override
+  String get statusLate => 'Опоздал';
+
+  @override
+  String get statusExcused => 'По уважительной причине';
+
+  @override
+  String get initialPresent => 'П';
+
+  @override
+  String get initialAbsent => 'Н';
+
+  @override
+  String get initialLate => 'О';
+
+  @override
+  String get initialExcused => 'У';
+
+  @override
+  String get markAllPresent => 'Отметить всех';
+
+  @override
+  String get reasonPlaceholder => 'Болезнь, семейные обстоятельства…';
+
+  @override
+  String get saveAttendance => 'Сохранить посещаемость';
+
+  @override
+  String get saved => 'Сохранено';
+
+  @override
+  String get edit => 'Изменить';
+
+  @override
+  String get cancel => 'Отмена';
+
+  @override
+  String cameOf(int came, int total) {
+    return 'Пришли $came из $total';
+  }
+
+  @override
+  String everyone(int count) {
+    return 'Все ученики: $count';
+  }
+
+  @override
+  String others(int count) {
+    return 'Ещё учеников: $count';
+  }
+
+  @override
+  String get noStudents => 'В этот день в группе не было учеников.';
+
+  @override
+  String get futureLesson =>
+      'Это занятие ещё не состоялось. Посещаемость отмечается в день занятия.';
+
+  @override
+  String movedFrom(String date) {
+    return 'Перенесено с $date';
+  }
+
+  @override
+  String get charged => 'Оплачивается';
+
+  @override
+  String get uncharged => 'Не оплачивается';
+
+  @override
+  String get chargedHint => 'Входит в оплату за месяц.';
+
+  @override
+  String get unchargedHint => 'Вычитается из оплаты за месяц.';
+
+  @override
+  String get unsavedTitle => 'Посещаемость не сохранена';
+
+  @override
+  String get unsavedBody => 'Если выйти сейчас, отметки не сохранятся.';
+
+  @override
+  String get stay => 'Остаться';
+
+  @override
+  String get leave => 'Выйти';
 }

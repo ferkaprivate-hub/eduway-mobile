@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app's background (Flutter: Theme.of(context).scaffoldBackgroundColor,
+         light). The launch screen is only this colour, as the opening's first
+         frame is (lib/src/opening.dart). Change it with the theme. -->
+    <color name="launch_background">#FFF7F9FF</color>
+</resources>

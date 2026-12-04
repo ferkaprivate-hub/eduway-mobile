@@ -1,70 +1,8 @@
-import 'package:cookie_jar/cookie_jar.dart';
 import 'package:eduway_core/eduway_core.dart';
-import 'package:eduway_teacher/main.dart';
-import 'package:eduway_teacher/src/state.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-const org = Organization(id: 'o1', name: 'Bright Future', type: 'course_center', status: 'active');
-
-Account account({String role = 'teacher', bool mustChange = false, bool director = false}) => Account(
-      id: 'u1',
-      actorType: 'user',
-      organizationId: 'o1',
-      fullName: 'Otabek Mirzayev',
-      phone: '+998902100001',
-      mustChangePassword: mustChange,
-      role: role,
-      isDirector: director,
-      organization: org,
-    );
-
-/// Plays the API's sign-in endpoints.
-class FakeAuth implements AuthApi {
-  Object? restored;
-  Account Function(String phone, String password)? onSignIn;
-  final changes = <(String, String)>[];
-  final signIns = <(String, String)>[];
-
-  @override
-  Future<Account?> restore() async {
-    final r = restored;
-    if (r is Exception) throw r;
-    return r as Account?;
-  }
-
-  @override
-  Future<Account> signIn(String phone, String password) async {
-    signIns.add((phone, password));
-    return onSignIn!(phone, password);
-  }
-
-  @override
-  Future<void> changePassword(String currentPassword, String newPassword) async => changes.add((currentPassword, newPassword));
-
-  @override
-  Future<void> signOut() async {}
-
-  @override
-  Future<Account> me() => throw UnimplementedError();
-
-  @override
-  Future<Account> setLanguage(String language) async => account();
-}
-
-Future<void> pumpApp(WidgetTester tester, FakeAuth auth) async {
-  await tester.pumpWidget(ProviderScope(
-    overrides: [
-      authApiProvider.overrideWithValue(auth),
-      apiClientProvider.overrideWithValue(
-        ApiClient(baseUrl: 'https://api.test/api', cookies: CookieJar(), language: () => 'en'),
-      ),
-    ],
-    child: const TeacherApp(),
-  ));
-  await tester.pumpAndSettle();
-}
+import 'fakes.dart';
 
 void main() {
   testWidgets('signed out: the sign-in form, its checks, and the server’s answer', (tester) async {

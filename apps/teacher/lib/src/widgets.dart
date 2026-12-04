@@ -34,6 +34,28 @@ class LanguageMenu extends ConsumerWidget {
   }
 }
 
+/// Something did not load: why, and a way to ask again.
+class LoadFailed extends StatelessWidget {
+  const LoadFailed({super.key, required this.error, required this.onRetry});
+
+  final Object error;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
+        child: Column(
+          children: [
+            Icon(Icons.cloud_off_outlined, size: 40, color: Theme.of(context).colorScheme.onSurfaceVariant),
+            const SizedBox(height: 12),
+            Text(errorText(context, error), textAlign: TextAlign.center),
+            const SizedBox(height: 16),
+            FilledButton.tonal(onPressed: onRetry, child: Text(AppLocalizations.of(context).tryAgain)),
+          ],
+        ),
+      );
+}
+
 /// A form's error line, in the theme's error colour.
 class ErrorLine extends StatelessWidget {
   const ErrorLine(this.text, {super.key});
@@ -102,12 +124,17 @@ class _PasswordFieldState extends State<PasswordField> {
   }
 }
 
-/// The EduWay mark, as on the website.
+/// The EduWay mark, as on the website. In dark mode its navy is a brighter
+/// blue (the orange stays), so it shows on the dark background.
 class BrandLogo extends StatelessWidget {
   const BrandLogo({super.key, this.size = 72});
 
   final double size;
 
   @override
-  Widget build(BuildContext context) => Image.asset('assets/logo.png', width: size, height: size);
+  Widget build(BuildContext context) => Image.asset(
+        Theme.of(context).brightness == Brightness.dark ? 'assets/logo_dark.png' : 'assets/logo.png',
+        width: size,
+        height: size,
+      );
 }

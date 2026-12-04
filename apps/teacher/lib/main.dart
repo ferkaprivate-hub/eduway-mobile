@@ -1,7 +1,9 @@
+import 'package:eduway_core/eduway_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'l10n/app_localizations.dart';
+import 'src/opening.dart';
 import 'src/screens/change_password_screen.dart';
 import 'src/screens/home_screen.dart';
 import 'src/screens/not_teacher_screen.dart';
@@ -19,13 +21,24 @@ ThemeData _theme(Brightness brightness) => ThemeData(
       inputDecorationTheme: const InputDecorationTheme(border: OutlineInputBorder()),
     );
 
+/// The app's one navigator, so the screens opened over home (a group, a
+/// lesson) can be closed when the session ends under them.
+final navigatorKey = GlobalKey<NavigatorState>();
+
 class TeacherApp extends ConsumerWidget {
   const TeacherApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final language = ref.watch(languageProvider);
+    // Signed out (or the session refused at refresh) on a lesson screen: the
+    // gate below already shows sign-in, but only beneath whatever was pushed
+    // over home. Back to the first screen, so sign-in is what the person sees.
+    ref.listen(sessionProvider, (previous, next) {
+      if (previous?.value?.id != next.value?.id) navigatorKey.currentState?.popUntil((route) => route.isFirst);
+    });
     return MaterialApp(
+      navigatorKey: navigatorKey,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       locale: Locale(language),
       supportedLocales: AppLocalizations.supportedLocales,
@@ -48,6 +61,11 @@ class AppGate extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionProvider);
+    // Plays once, over the start-up session check, then shows the screen as is.
+    return Opening(ready: !session.isLoading, child: _screen(session));
+  }
+
+  Widget _screen(AsyncValue<Account?> session) {
     if (session.isLoading) return const _Splash();
     if (session.hasError) return _Unreachable(error: session.error!);
 
@@ -59,6 +77,7 @@ class AppGate extends ConsumerWidget {
   }
 }
 
+/// While "Try again" asks the server again; at start-up the opening covers it.
 class _Splash extends StatelessWidget {
   const _Splash();
 

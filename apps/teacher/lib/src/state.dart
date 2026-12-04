@@ -138,3 +138,48 @@ class SessionController extends AsyncNotifier<Account?> {
     if (language != null) unawaited(ref.read(languageProvider.notifier).adopt(language));
   }
 }
+
+// ── A course centre teacher's lessons ───────────────────────────────────────
+
+final lessonsApiProvider = Provider<LessonsApi>((ref) => LessonsApi(ref.watch(apiClientProvider)));
+
+/// Today's lessons and the teacher's groups. Asked again whenever the home
+/// screen is opened afresh, pulled down, or a register is saved.
+///
+/// A failure is shown with a "Try again" rather than retried behind a spinner
+/// (Riverpod's default), so a teacher with no signal is told so.
+final myLessonsProvider = FutureProvider.autoDispose<MyLessons>(
+  (ref) => ref.watch(lessonsApiProvider).myLessons(),
+  retry: (_, _) => null,
+);
+
+/// One group's month: `(courseId, month)`, the month null for the current one.
+final calendarProvider = FutureProvider.autoDispose.family<CalendarMonth, (String, String?)>(
+  (ref, args) => ref.watch(lessonsApiProvider).calendar(args.$1, month: args.$2),
+  retry: (_, _) => null,
+);
+
+/// One lesson, open. Saving the register replaces it with the server's own
+/// answer, and the day and calendars are asked again, so nothing on screen
+/// needs a manual refresh.
+final lessonProvider = AsyncNotifierProvider.autoDispose.family<LessonController, LessonDetail, LessonKey>(
+  LessonController.new,
+  retry: (_, _) => null,
+);
+
+class LessonController extends AsyncNotifier<LessonDetail> {
+  LessonController(this.key);
+
+  final LessonKey key;
+
+  @override
+  Future<LessonDetail> build() => ref.read(lessonsApiProvider).lesson(key);
+
+  /// Throws [ApiError] for the screen to show; the register stays as typed.
+  Future<void> save(List<AttendanceEntry> entries) async {
+    final saved = await ref.read(lessonsApiProvider).saveAttendance(key, entries);
+    state = AsyncData(saved);
+    ref.invalidate(myLessonsProvider);
+    ref.invalidate(calendarProvider);
+  }
+}

@@ -8,3 +8,5 @@ export 'src/api/secure_cookie_storage.dart';
 export 'src/auth/account.dart';
 export 'src/auth/auth_api.dart';
 export 'src/environment.dart';
+export 'src/lessons/lessons.dart';
+export 'src/lessons/lessons_api.dart';

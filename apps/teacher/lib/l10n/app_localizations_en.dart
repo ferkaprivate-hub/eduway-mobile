@@ -98,4 +98,214 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get language => 'Language';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get noneToday => 'No lessons today.';
+
+  @override
+  String get myGroups => 'My groups';
+
+  @override
+  String studentCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count students',
+      one: '1 student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noGroupsTitle => 'No groups yet';
+
+  @override
+  String get noGroupsBody =>
+      'Groups you teach will appear here once they are assigned to you.';
+
+  @override
+  String get takeAttendance => 'Take attendance';
+
+  @override
+  String get attendance => 'Attendance';
+
+  @override
+  String get registerTaken => 'Register taken';
+
+  @override
+  String get registerNotTaken => 'Register not taken';
+
+  @override
+  String get notTaken => 'Not taken';
+
+  @override
+  String get notTakenShort => 'None';
+
+  @override
+  String get noScheduleTitle => 'No schedule yet';
+
+  @override
+  String get noScheduleBody =>
+      'Once a schedule is added, the monthly calendar and attendance appear here.';
+
+  @override
+  String get noLessonsInMonth => 'No lessons this month';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String lessonsOnDay(int count) {
+    return '$count lessons';
+  }
+
+  @override
+  String monthLessons(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lessons',
+      one: '1 lesson',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monthHeld(int count) {
+    return '$count held';
+  }
+
+  @override
+  String monthAttendance(int percent) {
+    return 'attendance $percent%';
+  }
+
+  @override
+  String monthNotTaken(int count) {
+    return '$count not taken';
+  }
+
+  @override
+  String get legendAllCame => 'Everyone came';
+
+  @override
+  String get legendSomeMissed => 'Someone missed';
+
+  @override
+  String get legendNotTaken => 'Attendance not taken';
+
+  @override
+  String get legendMoved => 'Moved';
+
+  @override
+  String get statusPresent => 'Present';
+
+  @override
+  String get statusAbsent => 'Absent';
+
+  @override
+  String get statusLate => 'Late';
+
+  @override
+  String get statusExcused => 'Excused';
+
+  @override
+  String get initialPresent => 'P';
+
+  @override
+  String get initialAbsent => 'A';
+
+  @override
+  String get initialLate => 'L';
+
+  @override
+  String get initialExcused => 'E';
+
+  @override
+  String get markAllPresent => 'Mark all present';
+
+  @override
+  String get reasonPlaceholder => 'Illness, family reason…';
+
+  @override
+  String get saveAttendance => 'Save attendance';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String cameOf(int came, int total) {
+    return '$came of $total came';
+  }
+
+  @override
+  String everyone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'All $count students',
+      one: '1 student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String others(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more students',
+      one: '1 more student',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noStudents => 'No students were in the group on this date.';
+
+  @override
+  String get futureLesson =>
+      'This lesson has not happened yet. Attendance is taken on the day.';
+
+  @override
+  String movedFrom(String date) {
+    return 'Moved from $date';
+  }
+
+  @override
+  String get charged => 'Paid';
+
+  @override
+  String get uncharged => 'Unpaid';
+
+  @override
+  String get chargedHint => 'Still counts toward the month’s payment.';
+
+  @override
+  String get unchargedHint => 'Taken off the month’s payment.';
+
+  @override
+  String get unsavedTitle => 'Attendance not saved';
+
+  @override
+  String get unsavedBody =>
+      'If you leave now, the marks you made will be lost.';
+
+  @override
+  String get stay => 'Stay';
+
+  @override
+  String get leave => 'Leave';
 }

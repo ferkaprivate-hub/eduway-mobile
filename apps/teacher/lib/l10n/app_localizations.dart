@@ -267,6 +267,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language'**
   String get language;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @noneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No lessons today.'**
+  String get noneToday;
+
+  /// No description provided for @myGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'My groups'**
+  String get myGroups;
+
+  /// No description provided for @studentCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student} other{{count} students}}'**
+  String studentCount(int count);
+
+  /// No description provided for @noGroupsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No groups yet'**
+  String get noGroupsTitle;
+
+  /// No description provided for @noGroupsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups you teach will appear here once they are assigned to you.'**
+  String get noGroupsBody;
+
+  /// No description provided for @takeAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Take attendance'**
+  String get takeAttendance;
+
+  /// No description provided for @attendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get attendance;
+
+  /// No description provided for @registerTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Register taken'**
+  String get registerTaken;
+
+  /// No description provided for @registerNotTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Register not taken'**
+  String get registerNotTaken;
+
+  /// No description provided for @notTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Not taken'**
+  String get notTaken;
+
+  /// No description provided for @notTakenShort.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get notTakenShort;
+
+  /// No description provided for @noScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No schedule yet'**
+  String get noScheduleTitle;
+
+  /// No description provided for @noScheduleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a schedule is added, the monthly calendar and attendance appear here.'**
+  String get noScheduleBody;
+
+  /// No description provided for @noLessonsInMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'No lessons this month'**
+  String get noLessonsInMonth;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
+
+  /// No description provided for @lessonsOnDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} lessons'**
+  String lessonsOnDay(int count);
+
+  /// No description provided for @monthLessons.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 lesson} other{{count} lessons}}'**
+  String monthLessons(int count);
+
+  /// No description provided for @monthHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} held'**
+  String monthHeld(int count);
+
+  /// No description provided for @monthAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'attendance {percent}%'**
+  String monthAttendance(int percent);
+
+  /// No description provided for @monthNotTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} not taken'**
+  String monthNotTaken(int count);
+
+  /// No description provided for @legendAllCame.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone came'**
+  String get legendAllCame;
+
+  /// No description provided for @legendSomeMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone missed'**
+  String get legendSomeMissed;
+
+  /// No description provided for @legendNotTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance not taken'**
+  String get legendNotTaken;
+
+  /// No description provided for @legendMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved'**
+  String get legendMoved;
+
+  /// No description provided for @statusPresent.
+  ///
+  /// In en, this message translates to:
+  /// **'Present'**
+  String get statusPresent;
+
+  /// No description provided for @statusAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Absent'**
+  String get statusAbsent;
+
+  /// No description provided for @statusLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get statusLate;
+
+  /// No description provided for @statusExcused.
+  ///
+  /// In en, this message translates to:
+  /// **'Excused'**
+  String get statusExcused;
+
+  /// No description provided for @initialPresent.
+  ///
+  /// In en, this message translates to:
+  /// **'P'**
+  String get initialPresent;
+
+  /// No description provided for @initialAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'A'**
+  String get initialAbsent;
+
+  /// No description provided for @initialLate.
+  ///
+  /// In en, this message translates to:
+  /// **'L'**
+  String get initialLate;
+
+  /// No description provided for @initialExcused.
+  ///
+  /// In en, this message translates to:
+  /// **'E'**
+  String get initialExcused;
+
+  /// No description provided for @markAllPresent.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all present'**
+  String get markAllPresent;
+
+  /// No description provided for @reasonPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Illness, family reason…'**
+  String get reasonPlaceholder;
+
+  /// No description provided for @saveAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Save attendance'**
+  String get saveAttendance;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get saved;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @cameOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{came} of {total} came'**
+  String cameOf(int came, int total);
+
+  /// No description provided for @everyone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 student} other{All {count} students}}'**
+  String everyone(int count);
+
+  /// No description provided for @others.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more student} other{{count} more students}}'**
+  String others(int count);
+
+  /// No description provided for @noStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'No students were in the group on this date.'**
+  String get noStudents;
+
+  /// No description provided for @futureLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'This lesson has not happened yet. Attendance is taken on the day.'**
+  String get futureLesson;
+
+  /// No description provided for @movedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved from {date}'**
+  String movedFrom(String date);
+
+  /// No description provided for @charged.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get charged;
+
+  /// No description provided for @uncharged.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid'**
+  String get uncharged;
+
+  /// No description provided for @chargedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Still counts toward the month’s payment.'**
+  String get chargedHint;
+
+  /// No description provided for @unchargedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken off the month’s payment.'**
+  String get unchargedHint;
+
+  /// No description provided for @unsavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance not saved'**
+  String get unsavedTitle;
+
+  /// No description provided for @unsavedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you leave now, the marks you made will be lost.'**
+  String get unsavedBody;
+
+  /// No description provided for @stay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get stay;
+
+  /// No description provided for @leave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get leave;
 }
 
 class _AppLocalizationsDelegate

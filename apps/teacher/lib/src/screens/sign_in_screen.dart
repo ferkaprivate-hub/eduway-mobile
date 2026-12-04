@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../opening.dart';
 import '../state.dart';
 import '../widgets.dart';
 
@@ -62,7 +63,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Center(child: BrandLogo()),
+                      // Where the opening's logo lands.
+                      const Center(child: OpeningLogoTarget(child: BrandLogo())),
                       const SizedBox(height: 16),
                       Text(t.signInTitle, textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall),
                       const SizedBox(height: 8),

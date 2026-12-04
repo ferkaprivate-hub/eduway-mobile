@@ -26,11 +26,140 @@
   "hello": "Hello, {name}",
   "@hello": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "courseCentre": "Course centre",
   "privateSchool": "Private school",
   "lessonsSoon": "Your lessons will appear here.",
-  "language": "Language"
+  "language": "Language",
+  "today": "Today",
+  "noneToday": "No lessons today.",
+  "myGroups": "My groups",
+  "studentCount": "{count, plural, =1{1 student} other{{count} students}}",
+  "@studentCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noGroupsTitle": "No groups yet",
+  "noGroupsBody": "Groups you teach will appear here once they are assigned to you.",
+  "takeAttendance": "Take attendance",
+  "attendance": "Attendance",
+  "registerTaken": "Register taken",
+  "registerNotTaken": "Register not taken",
+  "notTaken": "Not taken",
+  "notTakenShort": "None",
+  "noScheduleTitle": "No schedule yet",
+  "noScheduleBody": "Once a schedule is added, the monthly calendar and attendance appear here.",
+  "noLessonsInMonth": "No lessons this month",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "lessonsOnDay": "{count} lessons",
+  "@lessonsOnDay": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monthLessons": "{count, plural, =1{1 lesson} other{{count} lessons}}",
+  "@monthLessons": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monthHeld": "{count} held",
+  "@monthHeld": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "monthAttendance": "attendance {percent}%",
+  "@monthAttendance": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "monthNotTaken": "{count} not taken",
+  "@monthNotTaken": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "legendAllCame": "Everyone came",
+  "legendSomeMissed": "Someone missed",
+  "legendNotTaken": "Attendance not taken",
+  "legendMoved": "Moved",
+  "statusPresent": "Present",
+  "statusAbsent": "Absent",
+  "statusLate": "Late",
+  "statusExcused": "Excused",
+  "initialPresent": "P",
+  "initialAbsent": "A",
+  "initialLate": "L",
+  "initialExcused": "E",
+  "markAllPresent": "Mark all present",
+  "reasonPlaceholder": "Illness, family reason…",
+  "saveAttendance": "Save attendance",
+  "saved": "Saved",
+  "edit": "Edit",
+  "cancel": "Cancel",
+  "cameOf": "{came} of {total} came",
+  "@cameOf": {
+    "placeholders": {
+      "came": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "everyone": "{count, plural, =1{1 student} other{All {count} students}}",
+  "@everyone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "others": "{count, plural, =1{1 more student} other{{count} more students}}",
+  "@others": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noStudents": "No students were in the group on this date.",
+  "futureLesson": "This lesson has not happened yet. Attendance is taken on the day.",
+  "movedFrom": "Moved from {date}",
+  "@movedFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "charged": "Paid",
+  "uncharged": "Unpaid",
+  "chargedHint": "Still counts toward the month’s payment.",
+  "unchargedHint": "Taken off the month’s payment.",
+  "unsavedTitle": "Attendance not saved",
+  "unsavedBody": "If you leave now, the marks you made will be lost.",
+  "stay": "Stay",
+  "leave": "Leave"
 }
